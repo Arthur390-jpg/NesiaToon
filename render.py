@@ -15,8 +15,8 @@ FRAMES.mkdir(exist_ok=True)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=[
-        "--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle",
-        "--use-angle=swiftshader", "--disable-dev-shm-usage"
+        "--no-sandbox", "--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle",
+        "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"
     ])
     page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
     page.on("pageerror", lambda exc: print(f"KESALAHAN JAVASCRIPT: {exc}"))
