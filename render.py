@@ -21,8 +21,8 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
     page.on("pageerror", lambda exc: print(f"KESALAHAN JAVASCRIPT: {exc}"))
     page.goto(HTML.as_uri(), wait_until="load", timeout=120000)
-    page.wait_for_function("window.siap === 1 && typeof window.tampil === 'function' && Number.isFinite(window.JUMLAH)", timeout=120000)
-    total = page.evaluate("window.JUMLAH")
+    page.wait_for_function("window.siap === 1 && typeof window.sw === 'function'", timeout=120000)
+    total = int(os.environ.get("RENDER_FRAMES", "300"))
     if not isinstance(total, (int, float)) or total < 1:
         raise SystemExit(f"Jumlah frame tidak valid: {total}")
     total = int(total)
@@ -30,10 +30,10 @@ with sync_playwright() as p:
     page.add_style_tag(content=f"html,body{{margin:0!important;padding:0!important;background:#000!important;overflow:hidden!important}} canvas#c{{display:block!important;width:{WIDTH}px!important;height:{HEIGHT}px!important;max-height:none!important;border-radius:0!important}} h2,p,button,#st,video,a,#e{{display:none!important}}")
     canvas = page.locator("canvas#c")
     for i in range(total):
-        page.evaluate("(frame) => window.tampil(frame)", i)
+        page.evaluate("(frame) => window.sw(frame)", i)
         canvas.screenshot(path=str(FRAMES / f"frame-{i:06d}.png"), animations="disabled")
         if (i + 1) % 30 == 0 or i + 1 == total:
-            print(f"Progress: {i+1}/{total} frame")
+            print(f"Progress: {i+1}/{total} frame", flush=True)
     browser.close()
 
 subprocess.run([
