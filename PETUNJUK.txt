@@ -1,0 +1,12 @@
+PAKET RENDER THREE.JS DI GITHUB ACTIONS
+
+Isi:
+- tes-render-hp.html : file HTML sumber yang diunggah pengguna
+- render.py : menjalankan HTML, mengambil frame timeline melalui window.tampil(frame), lalu menggabungkan menjadi MP4
+- .github/workflows/render.yml : workflow GitHub Actions yang menjalankan render dan mengunggah MP4 sebagai artifact
+
+PENTING:
+1. Gunakan repository PUBLIC agar standard GitHub-hosted runner gratis. Semua file dalam repo publik dapat dilihat orang lain. Jangan unggah rahasia, token, atau aset pribadi.
+2. Ini render CPU dengan Chromium/SwiftShader, bukan GPU cloud. Kecepatan tergantung kompleksitas adegan.
+3. Output default 720x1280, 30 FPS. Bisa diubah dengan environment variable pada workflow.
+4. Workflow dipicu manual dari tab Actions.
